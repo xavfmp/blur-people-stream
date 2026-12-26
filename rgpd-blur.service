@@ -1,0 +1,29 @@
+[Unit]
+Description=Floutage RGPD du flux video (detection de personnes, CPU)
+After=network-online.target docker.service
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=nobody
+Group=nogroup
+WorkingDirectory=/opt/rgpd-blur
+# Secrets (RTSP_IN, OUT) : /etc/rgpd-blur.env, chmod 600, proprietaire root
+EnvironmentFile=/etc/rgpd-blur.env
+Environment=PYTHONPATH=/opt/rgpd-blur/libs
+Environment=THREADS=3
+Environment=TILE_THREADS=2
+Environment=DETECT_EVERY=2
+ExecStart=/usr/bin/python3 /opt/rgpd-blur/blur.py
+# Relance si le flux source coupe (blur.py se termine quand le RTSP s'arrete)
+Restart=always
+RestartSec=5
+# Ne pas gener les autres services de ce serveur
+Nice=10
+CPUQuota=400%
+MemoryMax=1500M
+KillMode=control-group
+TimeoutStopSec=20
+
+[Install]
+WantedBy=multi-user.target

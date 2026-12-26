@@ -1,0 +1,13 @@
+__pycache__/
+*.pyc
+# Poids du modèle (AGPL-3.0, générés par export_model.py)
+*.onnx
+*.pt
+# Médias locaux et captures de test
+*.mp4
+*.ts
+*.jpg
+standby.png
+# Secrets
+*.env
+!*.env.example

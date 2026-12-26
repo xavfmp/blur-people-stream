@@ -1,0 +1,24 @@
+[Unit]
+Description=Alimentation YouTube en continu (flux floute ou image d'attente)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=nobody
+Group=nogroup
+WorkingDirectory=/opt/rgpd-blur
+# Secret (YT_URL avec la cle de diffusion) : /etc/rgpd-ytfeed.env, chmod 600, proprietaire root
+EnvironmentFile=/etc/rgpd-ytfeed.env
+Environment=PYTHONUNBUFFERED=1
+ExecStart=/usr/bin/python3 /opt/rgpd-blur/ytfeed.py
+Restart=always
+RestartSec=5
+Nice=10
+CPUQuota=100%
+MemoryMax=300M
+KillMode=control-group
+TimeoutStopSec=10
+
+[Install]
+WantedBy=multi-user.target
