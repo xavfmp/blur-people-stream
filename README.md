@@ -1,5 +1,7 @@
 # rgpd-stream
 
+**Français** · [English](README.en.md)
+
 Floute automatiquement les personnes d'un flux vidéo RTSP (webcam, caméra IP) avant de le
 republier sur Internet, **sans GPU**. Pensé pour une caméra de plage filmée en 1080p.
 
